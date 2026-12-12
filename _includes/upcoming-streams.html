@@ -20,6 +20,7 @@
       <h3>{{ s.title }}</h3>
       {%- if s.description %}<p class="small muted">{{ s.description }}</p>{% endif %}
       <p class="btn-row">
+        {%- if s.register_url %}<a class="btn btn-primary btn-sm" href="{{ s.register_url }}" rel="noopener">{% include icon.html name="calendar" %} Register</a>{% endif %}
         {%- if s.youtube_url %}<a class="btn btn-primary btn-sm" href="{{ s.youtube_url }}" rel="noopener">{% include icon.html name="live" %} Watch / set reminder</a>{% endif %}
         {%- if s.meetup_url %}<a class="btn btn-ghost btn-sm" href="{{ s.meetup_url }}" rel="noopener">{% include icon.html name="calendar" %} RSVP</a>{% endif %}
       </p>
