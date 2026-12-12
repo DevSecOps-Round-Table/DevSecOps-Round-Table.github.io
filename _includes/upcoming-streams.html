@@ -1,0 +1,42 @@
+{%- comment -%}
+  Lists upcoming streams from _data/streams.yml whose date is in the future
+  (relative to build time). Params: limit (optional)
+{%- endcomment -%}
+{%- assign now_ts = site.time | date: "%s" | plus: 0 -%}
+{%- assign all_streams = site.data.streams.upcoming | sort: "date" -%}
+{%- assign shown = 0 -%}
+{%- assign max = include.limit | default: 50 -%}
+{%- capture items -%}
+{%- for s in all_streams -%}
+  {%- assign ts = s.date | date: "%s" | plus: 0 -%}
+  {%- if ts >= now_ts and shown < max -%}
+  {%- assign shown = shown | plus: 1 -%}
+  {%- assign grp = site.data.groups[s.group] | default: site.data.groups.dsort %}
+  <li class="card card-pad stream-item">
+    <span class="date-tile" aria-hidden="true"><span class="m">{{ s.date | date: "%b" }}</span><span class="d">{{ s.date | date: "%-d" }}</span></span>
+    <div>
+      <p class="meta"><span class="badge badge-{{ s.group | default: 'dsort' }}">{{ grp.short }}</span>
+        <time datetime="{{ s.date | date: '%Y-%m-%dT%H:%M' }}">{{ s.date | date: "%a, %b %-d · %-I:%M %p" }} CT</time></p>
+      <h3>{{ s.title }}</h3>
+      {%- if s.description %}<p class="small muted">{{ s.description }}</p>{% endif %}
+      <p class="btn-row">
+        {%- if s.youtube_url %}<a class="btn btn-primary btn-sm" href="{{ s.youtube_url }}" rel="noopener">{% include icon.html name="live" %} Watch / set reminder</a>{% endif %}
+        {%- if s.meetup_url %}<a class="btn btn-ghost btn-sm" href="{{ s.meetup_url }}" rel="noopener">{% include icon.html name="calendar" %} RSVP</a>{% endif %}
+      </p>
+    </div>
+  </li>
+  {%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- if shown > 0 %}
+<ul class="stream-list">{{ items }}</ul>
+{%- else %}
+<div class="empty-state">
+  <h3>No streams scheduled right now</h3>
+  <p>New sessions are announced on Meetup first. Follow both groups to get notified.</p>
+  <p class="btn-row" style="justify-content:center">
+    <a class="btn btn-primary btn-sm" href="{{ site.meetup_url }}events/" rel="noopener">DSORT events</a>
+    <a class="btn btn-ghost btn-sm" href="{{ site.stl_cyber_url }}events/" rel="noopener">STL Cyber events</a>
+  </p>
+</div>
+{%- endif %}

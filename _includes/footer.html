@@ -1,0 +1,44 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        {% include logo.html size=32 %}
+        <span class="brand-name">{{ site.title }}</span>
+      </a>
+      <p>{{ site.tagline }}</p>
+      <p class="muted small">An online community that also hosts the <a href="{{ site.stl_cyber_url }}" rel="noopener">STL Cyber Meetup</a>.</p>
+    </div>
+
+    <div>
+      <h2 class="footer-heading">Watch</h2>
+      <ul>
+        <li><a href="{{ '/live/' | relative_url }}">Live streams</a></li>
+        <li><a href="{{ '/recordings/' | relative_url }}">Recordings</a></li>
+        <li><a href="{{ '/slides/' | relative_url }}">Slide decks</a></li>
+        <li><a href="{{ site.youtube_url }}" rel="noopener">YouTube channel</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="footer-heading">Participate</h2>
+      <ul>
+        <li><a href="{{ site.meetup_url }}" rel="noopener">DSORT on Meetup</a></li>
+        <li><a href="{{ site.stl_cyber_url }}" rel="noopener">STL Cyber on Meetup</a></li>
+        <li><a href="{{ '/speak/' | relative_url }}">Present a talk</a></li>
+        <li><a href="{{ site.sessionize_url }}" rel="noopener">Sessionize</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="footer-heading">Community</h2>
+      <ul>
+        <li><a href="{{ '/about/' | relative_url }}">About</a></li>
+        <li><a href="{{ '/code-of-conduct/' | relative_url }}">Code of Conduct</a></li>
+        <li><a href="{{ '/links/' | relative_url }}">Links &amp; resources</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p class="small muted">&copy; {{ site.time | date: "%Y" }} {{ site.title }} · <a href="{{ site.url }}">{{ site.url | remove: "https://" }}</a></p>
+  </div>
+</footer>

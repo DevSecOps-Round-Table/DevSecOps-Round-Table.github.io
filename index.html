@@ -1,0 +1,132 @@
+---
+layout: default
+title: Home
+description: >-
+  DevSecOps Round Table (DSORT) is an online tech user group for AI,
+  cybersecurity, secure software engineering, and secure cloud system
+  automation — and home of the STL Cyber Meetup.
+---
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">Online tech user group · dsort.net</p>
+      <h1>Build it secure. <span class="accent">Talk it through</span> at the round table.</h1>
+      <p class="lede">DevSecOps Round Table is an online community for round table discussions, member presentations, live coding sessions, and workshops on the practices, tools, and trends shaping secure systems.</p>
+      <ul class="topic-chips" aria-label="Focus areas">
+        <li>Artificial Intelligence</li>
+        <li>Cybersecurity</li>
+        <li>Secure Software Engineering</li>
+        <li>Secure Cloud Automation</li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="{{ site.meetup_url }}" rel="noopener">{% include icon.html name="users" %} Join on Meetup</a>
+        <a class="btn btn-ghost" href="{{ '/live/' | relative_url }}">{% include icon.html name="live" %} Watch live</a>
+        <a class="btn btn-ghost" href="{{ '/speak/' | relative_url }}">{% include icon.html name="mic" %} Present a talk</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">{% include logo.html size=320 %}</div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="focus-heading">
+  <div class="container">
+    <h2 id="focus-heading" class="section-title">What we cover</h2>
+    <div class="grid grid-4">
+      <div class="card card-pad feature-card">
+        <span class="feature-icon">{% include icon.html name="brain" %}</span>
+        <h3>AI &amp; Machine Learning</h3>
+        <p class="muted small">Deep learning study groups, building language models, and securing agentic AI — from threat models to deployment.</p>
+      </div>
+      <div class="card card-pad feature-card">
+        <span class="feature-icon">{% include icon.html name="shield" %}</span>
+        <h3>Cybersecurity</h3>
+        <p class="muted small">Threat modeling, offensive and defensive strategy, governance, and the latest threats and trends.</p>
+      </div>
+      <div class="card card-pad feature-card">
+        <span class="feature-icon">{% include icon.html name="code" %}</span>
+        <h3>Secure Software Engineering</h3>
+        <p class="muted small">Secure design, AppSec testing, and software supply chain security across the development lifecycle.</p>
+      </div>
+      <div class="card card-pad feature-card">
+        <span class="feature-icon">{% include icon.html name="cloud" %}</span>
+        <h3>Secure Cloud Automation</h3>
+        <p class="muted small">Infrastructure as code, cloud-native platforms, networking, and automating secure-by-default systems.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- assign now_ts = site.time | date: "%s" | plus: 0 -%}
+{%- assign has_upcoming = false -%}
+{%- for s in site.data.streams.upcoming -%}
+  {%- assign ts = s.date | date: "%s" | plus: 0 -%}
+  {%- if ts >= now_ts %}{% assign has_upcoming = true %}{% endif -%}
+{%- endfor -%}
+{%- if has_upcoming %}
+<section class="section section-tight" aria-labelledby="upcoming-heading">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="upcoming-heading" class="section-title">Upcoming live streams</h2>
+      <a href="{{ '/live/' | relative_url }}">All live streams {% include icon.html name="arrow" %}</a>
+    </div>
+    {% include upcoming-streams.html limit=3 %}
+  </div>
+</section>
+{%- endif %}
+
+<section class="section section-alt" aria-labelledby="recent-heading">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="recent-heading" class="section-title">Recent sessions</h2>
+      <a href="{{ '/recordings/' | relative_url }}">All recordings {% include icon.html name="arrow" %}</a>
+    </div>
+    {%- assign recent = site.talks | sort: "date" | reverse %}
+    <div class="grid grid-3">
+      {%- for t in recent limit: 3 %}
+        {% include talk-card.html talk=t %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="groups-heading">
+  <div class="container">
+    <h2 id="groups-heading" class="section-title">Two communities, one table</h2>
+    <p class="lede" style="margin-bottom:1.75rem">DSORT brings together its own online sessions and the STL Cyber Meetup, so members get one home for recordings, slides, and talks from both groups.</p>
+    <div class="grid grid-2">
+      <div class="card group-card dsort">
+        <p class="meta"><span class="badge badge-dsort">DSORT</span></p>
+        <h3>DevSecOps Round Table</h3>
+        <p class="muted">Round table discussions and member presentations on best practices, new technologies, and trends in automation, networking, cloud computing, cybersecurity, AI, and software development.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary btn-sm" href="{{ site.meetup_url }}" rel="noopener">Join DSORT</a>
+          <a class="btn btn-ghost btn-sm" href="{{ '/recordings/' | relative_url }}?group=dsort">DSORT recordings</a>
+        </div>
+      </div>
+      <div class="card group-card stl">
+        <p class="meta"><span class="badge badge-stlcyber">STL Cyber</span></p>
+        <h3>STL Cyber Meetup</h3>
+        <p class="muted">A gathering of cyber talent — and people who want to learn cyber — from the St. Louis region and beyond, with expert speakers, demos, panels, and workshops.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary btn-sm" href="{{ site.stl_cyber_url }}" rel="noopener">Join STL Cyber</a>
+          <a class="btn btn-ghost btn-sm" href="{{ '/recordings/' | relative_url }}?group=stlcyber">STL Cyber recordings</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="cta-band">
+      <div>
+        <h2>Share what you’re building</h2>
+        <p>Members present talks, demos, and workshops. Proposals are open on Sessionize.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="{{ site.sessionize_url }}" rel="noopener">{% include icon.html name="mic" %} Submit a talk</a>
+        <a class="btn btn-ghost" href="{{ '/speak/' | relative_url }}">Speaker info</a>
+      </div>
+    </div>
+  </div>
+</section>

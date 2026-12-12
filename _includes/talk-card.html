@@ -1,0 +1,26 @@
+{%- assign t = include.talk -%}
+{%- assign grp = site.data.groups[t.group] | default: site.data.groups.dsort -%}
+{%- capture search_text -%}{{ t.title }} {{ t.speaker }} {{ t.summary }} {{ t.tags | join: " " }} {{ grp.short }}{%- endcapture -%}
+<article class="card talk-card" data-group="{{ t.group | default: 'dsort' }}" data-tags="{{ t.tags | join: ',' | downcase }}" data-search="{{ search_text | normalize_whitespace | downcase | escape }}">
+  <a class="talk-thumb" href="{{ t.url | relative_url }}" tabindex="-1" aria-hidden="true">
+    {%- if t.youtube_id and t.youtube_id != "" %}
+    <img src="https://i.ytimg.com/vi/{{ t.youtube_id }}/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180">
+    <span class="thumb-play">{% include icon.html name="play" %}</span>
+    {%- else %}
+    <span class="thumb-placeholder">{% include logo.html size=48 %}</span>
+    {%- endif %}
+  </a>
+  <div class="card-body">
+    <p class="meta">
+      <span class="badge badge-{{ t.group | default: 'dsort' }}">{{ grp.short }}</span>
+      <time datetime="{{ t.date | date: '%Y-%m-%d' }}">{{ t.date | date: "%b %-d, %Y" }}</time>
+    </p>
+    <h3 class="card-title"><a href="{{ t.url | relative_url }}">{{ t.title }}</a></h3>
+    {%- if t.speaker and t.speaker != "" %}<p class="speaker small">{{ t.speaker }}</p>{% endif %}
+    {%- if t.summary %}<p class="small muted clamp-3">{{ t.summary }}</p>{% endif %}
+    <p class="card-links small">
+      {%- if t.youtube_id and t.youtube_id != "" %}<span class="pill">{% include icon.html name="play" %} Video</span>{% else %}<span class="pill pill-muted">Recording pending</span>{% endif %}
+      {%- if t.slides_url and t.slides_url != "" %}<span class="pill">{% include icon.html name="slides" %} Slides</span>{% endif %}
+    </p>
+  </div>
+</article>

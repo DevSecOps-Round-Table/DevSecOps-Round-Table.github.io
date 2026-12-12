@@ -1,0 +1,11 @@
+# Groups that host sessions. Reference these keys from a talk's `group:` field.
+dsort:
+  name: DevSecOps Round Table
+  short: DSORT
+  url: https://www.meetup.com/dsort-net/
+  past_events: https://www.meetup.com/dsort-net/events/?type=past
+stlcyber:
+  name: STL Cyber Meetup
+  short: STL Cyber
+  url: https://www.meetup.com/stl-cyber-meetup/
+  past_events: https://www.meetup.com/stl-cyber-meetup/events/?type=past

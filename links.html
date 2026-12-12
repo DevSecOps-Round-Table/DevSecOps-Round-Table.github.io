@@ -1,0 +1,24 @@
+---
+layout: page
+wide: true
+title: Links & resources
+eyebrow: Resources
+permalink: /links/
+lede: Community links plus the frameworks and references that come up most often at the round table.
+description: Community links and curated resources for AI security, secure software engineering, cloud security, and threat frameworks.
+---
+{%- for group in site.data.links %}
+<section class="link-group" aria-labelledby="links-{{ forloop.index }}">
+  <h2 id="links-{{ forloop.index }}">{% include icon.html name=group.icon %} {{ group.category }}</h2>
+  {%- if group.intro %}<p class="muted">{{ group.intro }}</p>{% endif %}
+  <div class="grid grid-3">
+    {%- for l in group.links %}
+    <div class="card link-card">
+      <h3><a href="{{ l.url }}" rel="noopener">{{ l.title }}</a> {% include icon.html name="external" %}</h3>
+      {%- if l.description %}<p>{{ l.description }}</p>{% endif %}
+      <p class="host">{{ l.url | remove: "https://" | remove: "http://" | remove: "www." | split: "/" | first }}</p>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+{%- endfor %}

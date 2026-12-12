@@ -1,0 +1,15 @@
+# Upcoming YouTube live streams, shown on the Live page and the home page.
+#
+# Entries whose date has passed are hidden automatically at build time
+# (GitHub Pages rebuilds on every push). Times are America/Chicago.
+# After a stream ends, add it to _talks/ as a recording.
+#
+# Example:
+#  - title: "Round Table: Securing CI/CD Pipelines"
+#    date: 2026-10-12 18:00
+#    group: dsort                # dsort | stlcyber
+#    youtube_url: https://www.youtube.com/watch?v=VIDEO_ID   # scheduled stream link
+#    meetup_url: https://www.meetup.com/dsort-net/events/EVENT_ID/
+#    description: Short one or two sentence description.
+
+upcoming: []

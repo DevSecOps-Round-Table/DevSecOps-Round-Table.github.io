@@ -1,0 +1,19 @@
+---
+layout: default
+---
+<header class="page-hero">
+  <div class="container">
+    {%- if page.eyebrow %}<p class="eyebrow">{{ page.eyebrow }}</p>{% endif %}
+    <h1>{{ page.title }}</h1>
+    {%- if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}
+  </div>
+</header>
+<div class="container {% if page.wide %}section{% else %}section prose-wrap{% endif %}">
+  {%- if page.wide %}
+  {{ content }}
+  {%- else %}
+  <div class="prose">
+    {{ content }}
+  </div>
+  {%- endif %}
+</div>

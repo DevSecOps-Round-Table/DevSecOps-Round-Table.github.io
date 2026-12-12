@@ -1,0 +1,90 @@
+# Links page. Add, remove, or reorder categories and entries freely.
+# icon: any name supported by _includes/icon.html
+
+- category: Community
+  icon: users
+  intro: Where the group meets, streams, and takes talk proposals.
+  links:
+    - title: DevSecOps Round Table on Meetup
+      url: https://www.meetup.com/dsort-net/
+      description: RSVP for online round tables, member presentations, and workshops.
+    - title: STL Cyber Meetup
+      url: https://www.meetup.com/stl-cyber-meetup/
+      description: St. Louis–region cybersecurity community, part of the DSORT family.
+    - title: DSORT on YouTube
+      url: https://www.youtube.com/@DevSecOpsRt
+      description: Live streams and recordings of past sessions.
+    - title: Speak at DSORT (Sessionize)
+      url: https://sessionize.com/dsort/
+      description: Submit a talk, demo, or workshop proposal.
+
+- category: AI Security
+  icon: brain
+  intro: Frameworks and references for building and defending AI and agentic systems.
+  links:
+    - title: OWASP GenAI Security Project
+      url: https://genai.owasp.org/
+      description: Home of the OWASP Top 10 for LLM Applications and agentic AI guidance.
+    - title: MITRE ATLAS
+      url: https://atlas.mitre.org/
+      description: Adversary tactics and techniques against AI-enabled systems.
+    - title: NIST AI Risk Management Framework
+      url: https://www.nist.gov/itl/ai-risk-management-framework
+      description: Voluntary framework for managing AI risk across the lifecycle.
+
+- category: Secure Software Engineering
+  icon: code
+  intro: Building security into the software development lifecycle and supply chain.
+  links:
+    - title: OWASP Top 10
+      url: https://owasp.org/Top10/
+      description: The standard awareness document for web application security risks.
+    - title: OWASP ASVS
+      url: https://owasp.org/www-project-application-security-verification-standard/
+      description: Application Security Verification Standard for testing controls.
+    - title: NIST Secure Software Development Framework
+      url: https://csrc.nist.gov/projects/ssdf
+      description: SP 800-218 practices for a secure SDLC.
+    - title: OpenSSF
+      url: https://openssf.org/
+      description: Open Source Security Foundation — tools, guides, and Scorecard.
+    - title: SLSA
+      url: https://slsa.dev/
+      description: Supply-chain Levels for Software Artifacts.
+    - title: Sigstore
+      url: https://www.sigstore.dev/
+      description: Free signing and verification for software artifacts.
+
+- category: Secure Cloud & Automation
+  icon: cloud
+  intro: Hardening and automating cloud and cloud-native infrastructure.
+  links:
+    - title: CIS Benchmarks
+      url: https://www.cisecurity.org/cis-benchmarks
+      description: Consensus hardening guides for OSes, clouds, and Kubernetes.
+    - title: Kubernetes Security
+      url: https://kubernetes.io/docs/concepts/security/
+      description: Official security concepts and checklists for Kubernetes.
+    - title: CNCF
+      url: https://www.cncf.io/
+      description: Cloud Native Computing Foundation projects and TAG Security.
+    - title: Cloud Security Alliance
+      url: https://cloudsecurityalliance.org/
+      description: Cloud Controls Matrix and cloud security research.
+
+- category: Threats & Frameworks
+  icon: shield
+  intro: Shared language for threats, vulnerabilities, and security programs.
+  links:
+    - title: MITRE ATT&CK
+      url: https://attack.mitre.org/
+      description: Knowledge base of adversary tactics and techniques.
+    - title: CISA Known Exploited Vulnerabilities
+      url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+      description: Vulnerabilities with evidence of active exploitation.
+    - title: NIST Cybersecurity Framework 2.0
+      url: https://www.nist.gov/cyberframework
+      description: Govern, Identify, Protect, Detect, Respond, Recover.
+    - title: Threat Modeling Manifesto
+      url: https://www.threatmodelingmanifesto.org/
+      description: Values and principles for threat modeling.

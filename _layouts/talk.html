@@ -1,0 +1,96 @@
+---
+layout: default
+---
+{%- assign grp = site.data.groups[page.group] | default: site.data.groups.dsort -%}
+<article class="talk">
+  <header class="page-hero page-hero-tight">
+    <div class="container">
+      <p class="eyebrow"><a href="{{ '/recordings/' | relative_url }}">Recordings</a> / {{ grp.name }}</p>
+      <h1>{{ page.title }}</h1>
+      <p class="meta">
+        <span class="badge badge-{{ page.group | default: 'dsort' }}">{{ grp.short }}</span>
+        <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% include icon.html name="calendar" %} {{ page.date | date: "%A, %B %-d, %Y" }}</time>
+        {%- if page.speaker and page.speaker != "" %}<span>{% include icon.html name="mic" %} {{ page.speaker }}</span>{% endif %}
+        {%- if page.format %}<span>{{ page.format }}</span>{% endif %}
+      </p>
+    </div>
+  </header>
+
+  <div class="container section talk-layout">
+    <div class="talk-main">
+      {%- if page.youtube_id and page.youtube_id != "" %}
+        {% include youtube.html id=page.youtube_id title=page.title %}
+      {%- else %}
+        <div class="video-frame video-pending">
+          <div class="video-placeholder">{% include logo.html size=72 %}</div>
+          <p class="video-pending-text">The recording for this session hasn’t been published yet.<br>
+            <a href="{{ site.youtube_url }}/videos" rel="noopener">Browse the YouTube channel</a></p>
+        </div>
+      {%- endif %}
+
+      {%- if page.slides_embed and page.slides_embed != "" %}
+      <h2 class="section-title">Slides</h2>
+      <div class="slides-frame">
+        <iframe src="{{ page.slides_embed }}" title="Slides: {{ page.title | escape }}" loading="lazy" allowfullscreen></iframe>
+      </div>
+      {%- endif %}
+
+      <div class="prose talk-body">
+        {%- if page.summary %}<p class="lede">{{ page.summary }}</p>{% endif %}
+        {{ content }}
+      </div>
+    </div>
+
+    <aside class="talk-aside" aria-label="Session resources">
+      <div class="card card-pad">
+        <h2 class="aside-title">Resources</h2>
+        <ul class="resource-list">
+          {%- if page.youtube_id and page.youtube_id != "" %}
+          <li><a href="https://www.youtube.com/watch?v={{ page.youtube_id }}" rel="noopener">{% include icon.html name="play" %} Watch on YouTube</a></li>
+          {%- endif %}
+          {%- if page.slides_url and page.slides_url != "" %}
+          {%- assign slides_href = page.slides_url -%}
+          {%- unless slides_href contains "://" %}{% assign slides_href = slides_href | relative_url %}{% endunless %}
+          <li><a href="{{ slides_href }}" rel="noopener">{% include icon.html name="slides" %} Slide deck</a></li>
+          {%- endif %}
+          {%- if page.meetup_url and page.meetup_url != "" %}
+          <li><a href="{{ page.meetup_url }}" rel="noopener">{% include icon.html name="calendar" %} Meetup event</a></li>
+          {%- endif %}
+          {%- for l in page.links %}
+          <li><a href="{{ l.url }}" rel="noopener">{% include icon.html name="link" %} {{ l.title }}</a></li>
+          {%- endfor %}
+          {%- assign n_res = page.links | size -%}
+          {%- if page.youtube_id and page.youtube_id != "" %}{% assign n_res = n_res | plus: 1 %}{% endif -%}
+          {%- if page.slides_url and page.slides_url != "" %}{% assign n_res = n_res | plus: 1 %}{% endif -%}
+          {%- if page.meetup_url and page.meetup_url != "" %}{% assign n_res = n_res | plus: 1 %}{% endif -%}
+          {%- if n_res == 0 %}
+          <li class="muted">Resources will be posted after the session.</li>
+          {%- endif %}
+        </ul>
+        {%- if page.tags and page.tags.size > 0 %}
+        <h2 class="aside-title">Topics</h2>
+        <p class="tag-list">{% for tag in page.tags %}<a class="tag" href="{{ '/recordings/' | relative_url }}?tag={{ tag | downcase | url_encode }}">{{ tag }}</a>{% endfor %}</p>
+        {%- endif %}
+      </div>
+
+      <div class="card card-pad card-accent">
+        <h2 class="aside-title">Have a talk idea?</h2>
+        <p class="small">Members present at DSORT and STL Cyber sessions. Submit a proposal on Sessionize.</p>
+        <a class="btn btn-primary btn-sm" href="{{ site.sessionize_url }}" rel="noopener">{% include icon.html name="mic" %} Submit a talk</a>
+      </div>
+    </aside>
+  </div>
+
+  {%- assign sorted = site.talks | sort: "date" | reverse -%}
+  {%- assign more = sorted | where_exp: "t", "t.url != page.url" -%}
+  {%- if more.size > 0 %}
+  <section class="container section section-tight" aria-labelledby="more-heading">
+    <h2 id="more-heading" class="section-title">More sessions</h2>
+    <div class="grid grid-3">
+      {%- for t in more limit: 3 %}
+        {% include talk-card.html talk=t %}
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+</article>

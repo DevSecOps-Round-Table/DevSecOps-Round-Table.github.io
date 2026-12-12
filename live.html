@@ -1,0 +1,42 @@
+---
+layout: page
+wide: true
+title: Live streams
+eyebrow: Watch
+permalink: /live/
+lede: DSORT and STL Cyber sessions stream live on YouTube. Join the chat, ask questions, and catch the recording afterward.
+description: Watch DevSecOps Round Table and STL Cyber Meetup sessions live on YouTube.
+---
+<div class="live-layout">
+  <div>
+    <p class="meta" style="margin-bottom:.75rem"><span class="badge badge-live">Live</span> <span>When the channel is live, the stream appears below.</span></p>
+    {% include youtube.html live=site.youtube_channel_id title="DevSecOps Round Table live stream" label="Load live stream" %}
+
+    <h2 class="section-title" style="margin-top:2.5rem">Upcoming streams</h2>
+    {% include upcoming-streams.html %}
+  </div>
+
+  <aside class="talk-aside" aria-label="How to join">
+    <div class="card card-pad">
+      <h2 class="aside-title">How to join live</h2>
+      <ol class="steps small">
+        <li><span>RSVP on <a href="{{ site.meetup_url }}" rel="noopener">DSORT</a> or <a href="{{ site.stl_cyber_url }}" rel="noopener">STL Cyber</a> to get reminders and the event link.</span></li>
+        <li><span><a href="{{ site.youtube_url }}?sub_confirmation=1" rel="noopener">Subscribe on YouTube</a> and tap the bell to be notified when we go live.</span></li>
+        <li><span>Bring questions — the live chat is part of the round table. Please follow the <a href="{{ '/code-of-conduct/' | relative_url }}">Code of Conduct</a>.</span></li>
+      </ol>
+    </div>
+    <div class="card card-pad">
+      <h2 class="aside-title">On YouTube</h2>
+      <ul class="resource-list">
+        <li><a href="{{ site.youtube_url }}/live" rel="noopener">{% include icon.html name="live" %} Current live stream</a></li>
+        <li><a href="{{ site.youtube_url }}/streams" rel="noopener">{% include icon.html name="calendar" %} Scheduled &amp; past streams</a></li>
+        <li><a href="{{ site.youtube_url }}/videos" rel="noopener">{% include icon.html name="play" %} All videos</a></li>
+      </ul>
+    </div>
+    <div class="card card-pad card-accent">
+      <h2 class="aside-title">Missed a session?</h2>
+      <p class="small">Recordings are posted after each stream along with slides and links.</p>
+      <a class="btn btn-primary btn-sm" href="{{ '/recordings/' | relative_url }}">{% include icon.html name="play" %} Browse recordings</a>
+    </div>
+  </aside>
+</div>

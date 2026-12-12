@@ -1,0 +1,37 @@
+{%- comment -%}
+  Privacy-friendly, click-to-load YouTube embed. Nothing is requested from
+  YouTube until the visitor presses play (except the thumbnail image).
+
+  Params:
+    id       — a YouTube video ID            {% include youtube.html id="abc123" title="…" %}
+    playlist — a YouTube playlist ID         {% include youtube.html playlist="UU…" title="…" %}
+    live     — a channel ID for its live feed {% include youtube.html live="UC…" title="…" %}
+    title    — accessible title for the player
+{%- endcomment -%}
+{%- assign yt_title = include.title | default: "YouTube video player" -%}
+{%- if include.id -%}
+  {%- capture yt_src -%}https://www.youtube-nocookie.com/embed/{{ include.id }}?autoplay=1&rel=0{%- endcapture -%}
+  {%- capture yt_link -%}https://www.youtube.com/watch?v={{ include.id }}{%- endcapture -%}
+  {%- capture yt_thumb -%}https://i.ytimg.com/vi/{{ include.id }}/hqdefault.jpg{%- endcapture -%}
+{%- elsif include.playlist -%}
+  {%- capture yt_src -%}https://www.youtube-nocookie.com/embed/videoseries?list={{ include.playlist }}&autoplay=1&rel=0{%- endcapture -%}
+  {%- capture yt_link -%}https://www.youtube.com/playlist?list={{ include.playlist }}{%- endcapture -%}
+  {%- assign yt_thumb = nil -%}
+{%- elsif include.live -%}
+  {%- capture yt_src -%}https://www.youtube.com/embed/live_stream?channel={{ include.live }}&autoplay=1{%- endcapture -%}
+  {%- capture yt_link -%}{{ site.youtube_url }}/live{%- endcapture -%}
+  {%- assign yt_thumb = nil -%}
+{%- endif -%}
+<div class="video-frame" data-yt-src="{{ yt_src }}" data-yt-title="{{ yt_title | escape }}">
+  {%- if yt_thumb %}
+  <img class="video-thumb" src="{{ yt_thumb }}" alt="" loading="lazy" decoding="async" width="480" height="360">
+  {%- else %}
+  <div class="video-placeholder" aria-hidden="true">{% include logo.html size=72 %}</div>
+  {%- endif %}
+  <button class="video-play" type="button" aria-label="Play: {{ yt_title | escape }}" hidden>
+    <span class="video-play-icon">{% include icon.html name="play" %}</span>
+    <span class="video-play-label">{{ include.label | default: "Play video" }}</span>
+  </button>
+  <a class="video-fallback" href="{{ yt_link }}" rel="noopener">{% include icon.html name="external" %} Watch on YouTube</a>
+</div>
+<p class="video-note small muted">Loads from YouTube when you press play.</p>

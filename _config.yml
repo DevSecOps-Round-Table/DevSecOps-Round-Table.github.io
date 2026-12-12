@@ -1,0 +1,84 @@
+# ---------------------------------------------------------------------------
+# DevSecOps Round Table (DSORT) — Jekyll site configuration
+# Restart `bundle exec jekyll serve` after editing this file.
+# ---------------------------------------------------------------------------
+
+title: DevSecOps Round Table
+short_title: DSORT
+tagline: AI · Cybersecurity · Secure Software Engineering · Secure Cloud Automation
+description: >-
+  DevSecOps Round Table (DSORT) is an online tech user group for round table
+  discussions, member presentations, and workshops on AI, cybersecurity,
+  secure software engineering, and secure cloud system automation.
+  Home of the STL Cyber Meetup.
+
+url: "https://dsort.net"
+baseurl: ""
+lang: en-US
+timezone: America/Chicago
+
+# Community links -----------------------------------------------------------
+meetup_url: https://www.meetup.com/dsort-net/
+stl_cyber_url: https://www.meetup.com/stl-cyber-meetup/
+youtube_url: https://www.youtube.com/@DevSecOpsRt
+youtube_channel_id: UC7OJKlTjRskqWGeuSqbhL4g
+# The channel's "uploads" playlist is the channel ID with "UC" swapped for "UU".
+youtube_uploads_playlist: UU7OJKlTjRskqWGeuSqbhL4g
+sessionize_url: https://sessionize.com/dsort/
+
+# Code of conduct reporting. Reports always go to the organizers via Meetup.
+# Optionally add a private mailbox that the organizers monitor, e.g.:
+# conduct_email: conduct@dsort.net
+conduct_email: ""
+
+# Main navigation (order matters) -------------------------------------------
+nav:
+  - title: Live
+    url: /live/
+  - title: Recordings
+    url: /recordings/
+  - title: Slides
+    url: /slides/
+  - title: Links
+    url: /links/
+  - title: Speak
+    url: /speak/
+  - title: About
+    url: /about/
+
+# Content -------------------------------------------------------------------
+collections:
+  talks:
+    output: true
+    permalink: /talks/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: talks
+    values:
+      layout: talk
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+
+# Build ---------------------------------------------------------------------
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+  syntax_highlighter: rouge
+
+plugins:
+  - jekyll-sitemap
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
+  - .jekyll-cache
+  - node_modules

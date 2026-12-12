@@ -1,0 +1,53 @@
+---
+layout: page
+wide: true
+title: Recordings
+eyebrow: Watch
+permalink: /recordings/
+lede: Past DSORT and STL Cyber presentations, study sessions, and live coding — with slides and links for each session.
+description: Recordings of past DevSecOps Round Table and STL Cyber Meetup presentations, with slides and links.
+---
+{%- assign talks = site.talks | sort: "date" | reverse -%}
+{%- assign all_tags = "" | split: "" -%}
+{%- for t in talks -%}{%- for tag in t.tags -%}{%- assign all_tags = all_tags | push: tag -%}{%- endfor -%}{%- endfor -%}
+{%- assign all_tags = all_tags | uniq | sort_natural -%}
+
+<div class="filters" data-filter-ui hidden>
+  <label class="visually-hidden" for="talk-search">Search recordings</label>
+  <input id="talk-search" class="search" type="search" placeholder="Search titles, speakers, topics…" data-filter-search autocomplete="off">
+  <div class="chip-row" data-filter-group role="group" aria-label="Filter by group">
+    <button class="chip" type="button" data-value="all" aria-pressed="true">All groups</button>
+    {%- for g in site.data.groups %}
+    <button class="chip" type="button" data-value="{{ g[0] }}" aria-pressed="false">{{ g[1].short }}</button>
+    {%- endfor %}
+  </div>
+</div>
+{%- if all_tags.size > 0 %}
+<div class="chip-row" data-filter-tag data-filter-ui hidden role="group" aria-label="Filter by topic" style="margin:-.5rem 0 1.5rem">
+  <button class="chip" type="button" data-value="all" aria-pressed="true">All topics</button>
+  {%- for tag in all_tags %}
+  <button class="chip" type="button" data-value="{{ tag | downcase }}" aria-pressed="false">{{ tag }}</button>
+  {%- endfor %}
+</div>
+{%- endif %}
+<p class="small muted" data-filter-count aria-live="polite">{{ talks.size }} sessions</p>
+
+<div class="grid grid-3" data-filter-list>
+  {%- for t in talks %}
+    {% include talk-card.html talk=t %}
+  {%- endfor %}
+</div>
+<div class="empty-state" data-filter-empty hidden>
+  <h3>No sessions match</h3>
+  <p>Try a different search or clear the filters.</p>
+</div>
+
+<section class="section section-tight" style="padding-top:3.5rem" aria-labelledby="channel-heading">
+  <div class="section-head">
+    <h2 id="channel-heading" class="section-title">Latest uploads from the channel</h2>
+    <a href="{{ site.youtube_url }}/videos" rel="noopener">Open on YouTube {% include icon.html name="external" %}</a>
+  </div>
+  <div style="max-width:880px">
+    {% include youtube.html playlist=site.youtube_uploads_playlist title="DevSecOps Round Table uploads" label="Play latest uploads" %}
+  </div>
+</section>

@@ -1,0 +1,49 @@
+---
+layout: page
+wide: true
+title: Slide decks
+eyebrow: Resources
+permalink: /slides/
+lede: Presentation slides from DSORT and STL Cyber sessions. Decks are posted with each recording when presenters share them.
+description: Slide decks from DevSecOps Round Table and STL Cyber Meetup presentations.
+---
+{%- assign talks = site.talks | sort: "date" | reverse -%}
+{%- assign decks = talks | where_exp: "t", "t.slides_url and t.slides_url != ''" -%}
+
+{%- if decks.size > 0 %}
+<ul class="deck-list">
+  {%- for t in decks %}
+  {%- assign grp = site.data.groups[t.group] | default: site.data.groups.dsort -%}
+  {%- assign href = t.slides_url -%}
+  {%- unless href contains "://" %}{% assign href = href | relative_url %}{% endunless %}
+  <li class="card deck">
+    <div>
+      <p class="meta"><span class="badge badge-{{ t.group | default: 'dsort' }}">{{ grp.short }}</span>
+        <time datetime="{{ t.date | date: '%Y-%m-%d' }}">{{ t.date | date: "%b %-d, %Y" }}</time>
+        {%- if t.speaker and t.speaker != "" %}<span>{{ t.speaker }}</span>{% endif %}</p>
+      <h3><a href="{{ t.url | relative_url }}">{{ t.title }}</a></h3>
+    </div>
+    <p class="btn-row" style="margin:0">
+      <a class="btn btn-primary btn-sm" href="{{ href }}" rel="noopener">
+        {%- if href contains ".pdf" %}{% include icon.html name="download" %} PDF{% else %}{% include icon.html name="slides" %} View slides{% endif %}</a>
+      {%- if t.youtube_id and t.youtube_id != "" %}
+      <a class="btn btn-ghost btn-sm" href="{{ t.url | relative_url }}">{% include icon.html name="play" %} Recording</a>
+      {%- endif %}
+    </p>
+  </li>
+  {%- endfor %}
+</ul>
+{%- else %}
+<div class="empty-state">
+  <h3>Slide decks are on the way</h3>
+  <p>Decks from recent sessions will appear here as presenters share them. In the meantime, browse the recordings or catch the next session live.</p>
+  <p class="btn-row" style="justify-content:center">
+    <a class="btn btn-primary btn-sm" href="{{ '/recordings/' | relative_url }}">{% include icon.html name="play" %} Recordings</a>
+    <a class="btn btn-ghost btn-sm" href="{{ '/live/' | relative_url }}">{% include icon.html name="live" %} Live streams</a>
+  </p>
+</div>
+{%- endif %}
+
+<div class="callout small" style="margin-top:2rem">
+  <p><strong>Presenters:</strong> send your deck (PDF preferred) to the organizers after your session, or include a link in your Sessionize profile. Decks are published alongside the recording on the session’s page.</p>
+</div>
