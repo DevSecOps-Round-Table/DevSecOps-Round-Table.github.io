@@ -14,11 +14,11 @@
 #    description: Short one or two sentence description.
 
 upcoming:
-  - title: "Build Your Own LTE Network: A Live Open5GS + srsRAN Homelab Demo with a USRP B210 SDR"
+  - title: "[Dry Run] Build Your Own LTE Network: A Live Open5GS + srsRAN Homelab Demo with a USRP B210 SDR"
     date: 2026-12-13 17:00
     group: dsort
     register_url: https://luma.com/tjgurf2j
     description: >-
-      A live demo of an open-source LTE homelab. Open5GS runs the core network (EPC), and srsRAN
-      turns a USRP B210 SDR into the base station, all on an Intel NUC. Online via Google Meet;
-      register on Luma to get the link.
+      A dry run of a live demo of an open-source LTE homelab: expect rough edges, and bring feedback.
+      Open5GS runs the core network (EPC), and srsRAN turns a USRP B210 SDR into the base station,
+      all on an Intel NUC. Online via Google Meet; register on Luma to get the link.
