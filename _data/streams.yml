@@ -22,3 +22,12 @@ upcoming:
       A dry run of a live demo of an open-source LTE homelab: expect rough edges, and bring feedback.
       Open5GS runs the core network (EPC), and srsRAN turns a USRP B210 SDR into the base station,
       all on an Intel NUC. Online via Google Meet; register on Luma to get the link.
+
+  - title: "Cellular Core on Kubernetes: Live Open5GS 5G Demo with Simulated and Real Phones"
+    date: 2026-12-20 15:30
+    group: dsort
+    register_url: https://luma.com/wdm086l2
+    description: >-
+      A live demo of the Open5GS 5G standalone core deployed on Kubernetes with Helm, with a simulated
+      base station and phones from UERANSIM. If time permits, a real phone attaches through a srsRAN gNB
+      on a USRP B210 SDR. Online via Google Meet; register on Luma to get the link.
